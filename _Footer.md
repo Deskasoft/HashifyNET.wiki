@@ -1,0 +1,1 @@
+© 2025, Deskasoft International. All rights reserved.
