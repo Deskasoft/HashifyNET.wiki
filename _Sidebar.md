@@ -1,0 +1,1 @@
+Click [here](https://www.nuget.org/packages/HashifyNET/) for the latest available NuGet package.
