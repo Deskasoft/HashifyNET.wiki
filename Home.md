@@ -22,7 +22,7 @@ The library provides an extensive collection of hashing algorithms, which are ta
 > [!IMPORTANT]
 > **A definitive enumeration of all implemented algorithms is available for consultation in the project's primary README file.**
 
-## IV. Implementation and Usage
+## IV. Implementation
 Integration of the library is accomplished via the NuGet package manager. The requisite package may be installed by executing the following command:
 
 ### NET CLI
@@ -37,96 +37,7 @@ For more information, please visit our [NuGet package](https://www.nuget.org/pac
 
 Access to all hash function implementations is provisioned through the `HashifyNet.HashFactory` class. Instantiation of a given algorithm may be performed through the use of generic type parameters or by passing a `System.Type` object.
 
-## Example using Generic Type Parameter:
-``` CSharp
-using System;
-using HashifyNet;
-using HashifyNet.Algorithms.Adler32; // A reference to the specific algorithm interface is assumed.
-
-public class Program
-{
-    static void Main()
-    {
-        IAdler32 adler32 = HashFactory<IAdler32>.Instance.Create();
-        IHashValue computedHash = adler32.ComputeHash("foobar");
-
-        Console.WriteLine(computedHash.AsHexString());
-    }
-}
-```
-
-## Example using `System.Type` Parameter:
-``` CSharp
-using System;
-using HashifyNet;
-using HashifyNet.Algorithms.Adler32; // A reference to the specific algorithm interface is assumed.
-
-public class Program
-{
-    static void Main()
-    {
-        IHashFunction adler32 = HashFactory.Instance.Create(typeof(IAdler32));
-        IHashValue computedHash = adler32.ComputeHash("foobar");
-
-        Console.WriteLine(computedHash.AsHexString());
-    }
-}
-```
-
-## Batch Computation Examples
-Thanks to our latest design, we can now calculate multiple hashes at once, in case, for some reason, they need all cryptographic or non-cryptographic hashes.
-
-### Example using 'System.Type' to compute all non-cryptographic hashes:
-``` CSharp
-IHashFunctionBase[] functions = HashFactory.Instance.GetHashFunctions(HashFunctionType.Noncryptographic, new Dictionary<Type, IHashConfigBase>() 
-{
-
-    // Only adding configs that require us to pick or define one, for the rest of the hash algorithms, the default provided configs will be used instead.
-	{ typeof(ICRC), CRCConfig.CRC32 },
-	{ typeof(IPearson), new WikipediaPearsonConfig() },
-	{ typeof(IFNV1), FNVConfig.GetPredefinedConfig(32) },
-	{ typeof(IFNV1a), FNVConfig.GetPredefinedConfig(32) },
-	{ typeof(IBuzHash), new DefaultBuzHashConfig() },
-
-});
-
-Assert.NotNull(functions);
-Assert.NotEmpty(functions);
-Assert.All(functions, item => Assert.NotNull(item));
-
-foreach (IHashFunctionBase function in functions)
-{
-	IHashValue hv = function.ComputeHash(TestConstants.FooBar);
-	Assert.NotNull(hv);
-	Assert.NotNull(hv.Hash);
-	Assert.NotEmpty(hv.Hash);
-}
-```
-
-### Example using 'System.Type' to compute all cryptographic hashes except `IHashAlgorithmWrapper`:
-``` CSharp
-IHashFunctionBase[] functions = HashFactory.Instance.GetHashFunctions(HashFunctionType.Cryptographic, new Dictionary<Type, IHashConfigBase>()
-{
-
-    // Only adding configs that require us to pick or define one, for the rest of the hash algorithms, the default provided configs will be used instead.
-	{ typeof(IArgon2id), Argon2idConfig.OWASP_Standard }
-
-}, typeof(IHashAlgorithmWrapper)); // We do not want IHashAlgorithmWrapper, though you can add as many as you want to ignore, including base interfaces to ignore all derived interfaces (such as IFNV to also ignore IFNV1 and IFNV1a).
-
-Assert.NotNull(functions);
-Assert.NotEmpty(functions);
-Assert.All(functions, item => Assert.NotNull(item));
-
-foreach (IHashFunctionBase function in functions)
-{
-	IHashValue hv = function.ComputeHash(TestConstants.FooBar);
-	Assert.NotNull(hv);
-	Assert.NotNull(hv.Hash);
-	Assert.NotEmpty(hv.Hash);
-
-	(function as ICryptographicHashFunctionBase).Dispose();
-}
-```
+For usage examples, please check the page of the version you are using.
 
 ## V. Versioning Protocol
 This library adheres strictly to the Semantic Versioning 2.0.0 specification. The versioning scheme is defined as follows:
