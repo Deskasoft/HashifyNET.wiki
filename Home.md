@@ -27,11 +27,11 @@ Integration of the library is accomplished via the NuGet package manager. The re
 
 ### NET CLI
 ```
-dotnet add package HashifyNET --version 7.0.0
+dotnet add package HashifyNET --version 7.0.1
 ```
 ### Package Reference
 ```
-<PackageReference Include="HashifyNET" Version="7.0.0" />
+<PackageReference Include="HashifyNET" Version="7.0.1" />
 ```
 For more information, please visit our [NuGet package](https://www.nuget.org/packages/HashifyNET/).
 
